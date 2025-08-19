@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RTS Lecture Translation</title>
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>RTS Lecture Translation</h1>
+            <p>AI-powered transcription and translation for theological seminaries</p>
+        </header>
+
+        <main>
+            <section class="upload-section">
+                <h2>Upload Audio</h2>
+                <form id="uploadForm" enctype="multipart/form-data">
+                    <input type="file" id="audioFile" accept=".wav,.mp3,.mp4,.m4a,.flac" required>
+                    <button type="submit">Upload & Transcribe</button>
+                </form>
+                <div id="uploadStatus"></div>
+            </section>
+
+            <section class="transcription-section" id="transcriptionSection" style="display: none;">
+                <h2>Transcription</h2>
+                <div id="transcriptionText"></div>
+                
+                <div class="translation-controls">
+                    <select id="targetLanguage">
+                        <option value="Spanish">Spanish</option>
+                        <option value="Portuguese">Portuguese</option>
+                        <option value="French">French</option>
+                    </select>
+                    <button id="translateBtn">Translate</button>
+                </div>
+                
+                <div id="translationText"></div>
+            </section>
+
+            <section class="chat-section" id="chatSection" style="display: none;">
+                <h2>Chat About Lecture</h2>
+                <div id="chatMessages"></div>
+                <div class="chat-input">
+                    <input type="text" id="chatInput" placeholder="Ask questions about the lecture...">
+                    <button id="sendChat">Send</button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>

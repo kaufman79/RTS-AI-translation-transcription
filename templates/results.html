@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RTS Lecture Translation - Results</title>
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>RTS Lecture Translation</h1>
+            <a href="/" class="back-link">← Upload New File</a>
+        </header>
+
+        <main>
+            <!-- Progress Section -->
+            <section class="progress-section" id="progressSection">
+                <h2>Processing Progress</h2>
+                <div class="progress-container">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                    <div class="progress-text" id="progressText">Initializing...</div>
+                </div>
+                <div class="processing-steps">
+                    <div class="step" id="step-uploaded">
+                        <div class="step-icon">📁</div>
+                        <span>File Uploaded</span>
+                    </div>
+                    <div class="step" id="step-extracting">
+                        <div class="step-icon">🎵</div>
+                        <span>Extracting Audio</span>
+                    </div>
+                    <div class="step" id="step-transcribing">
+                        <div class="step-icon">📝</div>
+                        <span>Transcribing</span>
+                    </div>
+                    <div class="step" id="step-translating">
+                        <div class="step-icon">🌎</div>
+                        <span>Translating</span>
+                    </div>
+                    <div class="step" id="step-completed">
+                        <div class="step-icon">✅</div>
+                        <span>Completed</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Error Section -->
+            <section class="error-section" id="errorSection" style="display: none;">
+                <h2>Processing Error</h2>
+                <div class="error-message" id="errorMessage"></div>
+                <button onclick="location.href='/'" class="btn-primary">Try Again</button>
+            </section>
+
+            <!-- Results Section -->
+            <section class="results-section" id="resultsSection" style="display: none;">
+                <div class="results-header">
+                    <h2>Results</h2>
+                    <div class="results-controls">
+                        <button id="copyTranscription" class="btn-secondary">Copy English</button>
+                        <button id="copyTranslation" class="btn-secondary">Copy Spanish</button>
+                        <button id="downloadResults" class="btn-primary">Download Results</button>
+                    </div>
+                </div>
+
+                <div class="transcripts-container">
+                    <div class="transcript-panel">
+                        <h3>English Transcription</h3>
+                        <div class="transcript-content" id="transcriptionText">
+                            {{ transcription if transcription else '' }}
+                        </div>
+                        <div class="transcript-actions">
+                            <button id="editTranscription" class="btn-secondary">Edit</button>
+                            <button id="retranslate" class="btn-secondary">Re-translate</button>
+                        </div>
+                    </div>
+
+                    <div class="transcript-panel">
+                        <h3>Spanish Translation</h3>
+                        <div class="transcript-content" id="translationText">
+                            {{ translation if translation else '' }}
+                        </div>
+                        <div class="transcript-actions">
+                            <button id="editTranslation" class="btn-secondary">Edit</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Chat Section -->
+            <section class="chat-section" id="chatSection" style="display: none;">
+                <h2>Chat About Lecture</h2>
+                <div class="chat-container">
+                    <div id="chatMessages" class="chat-messages"></div>
+                    <div class="chat-input-container">
+                        <input type="text" id="chatInput" placeholder="Ask questions about the lecture..." class="chat-input">
+                        <button id="sendChat" class="btn-primary">Send</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        const taskId = '{{ task_id }}';
+        const initialStatus = '{{ status }}';
+        const initialTranscription = `{{ transcription }}`;
+        const initialTranslation = `{{ translation }}`;
+        const initialError = '{{ error }}';
+    </script>
+    <script src="/static/results.js"></script>
+</body>
+</html>

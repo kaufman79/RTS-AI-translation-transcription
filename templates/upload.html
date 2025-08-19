@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RTS Lecture Translation - Upload</title>
+    <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>RTS Lecture Translation</h1>
+            <p>AI-powered transcription and translation for theological seminaries</p>
+        </header>
+
+        <main>
+            <section class="upload-section">
+                <h2>Upload Audio or Video</h2>
+                <div class="upload-area" id="uploadArea">
+                    <div class="upload-content">
+                        <div class="upload-icon">📁</div>
+                        <h3>Drag & Drop your file here</h3>
+                        <p>or click to browse</p>
+                        <p class="file-info">Supported formats: MP4, AVI, MOV, MP3, WAV, M4A, FLAC</p>
+                        <p class="file-info">Maximum file size: 500MB</p>
+                    </div>
+                    <input type="file" id="audioFile" accept=".wav,.mp3,.mp4,.m4a,.flac,.avi,.mov,.wmv,.mkv,.webm" style="display: none;">
+                </div>
+                
+                <div class="upload-controls">
+                    <button id="selectFile" class="btn-primary">Select File</button>
+                    <button id="uploadBtn" class="btn-success" disabled>Upload & Process</button>
+                </div>
+                
+                <div id="fileInfo" class="file-info-display" style="display: none;"></div>
+                <div id="uploadStatus" class="status-message"></div>
+            </section>
+
+            <section class="features-section">
+                <h2>What We Do</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">🎙️</div>
+                        <h3>Transcription</h3>
+                        <p>Convert audio and video lectures to accurate text using AI-powered speech recognition</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🌎</div>
+                        <h3>Translation</h3>
+                        <p>Translate content to Spanish with theological terminology accuracy</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">💬</div>
+                        <h3>Interactive Chat</h3>
+                        <p>Ask questions about lecture content with AI assistance</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🔒</div>
+                        <h3>Privacy First</h3>
+                        <p>All processing happens locally - your data never leaves your system</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="/static/upload.js"></script>
+</body>
+</html>
